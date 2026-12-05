@@ -204,10 +204,44 @@ async function profile(sb: SupabaseClient) {
       role: "user",
       content: `Rewrite my taste profile from ALL my reviews (texts matter more than note names). Three short paragraphs in ${lang}: what I love (with examples), what disappoints me and why, my patterns (seasons, sweetness fatigue, longevity, price).
 Also write "signals": 5–10 red/green flags that really follow from my reviews (combinations and dominant notes I keep praising or complaining about, not single notes that just happened to be in perfumes I disliked). Each: {"type":"red"|"green","title":"short, in ${lang}","why":"1 sentence in ${lang} quoting my experience","notes":["canonical lowercase English note names that trigger it"],"min": how many of those notes must be present (2+ for combinations),"accords":["Fragrantica accords that trigger it, e.g. powdery"],"examples":["perfumes from my diary"]}.
-Reply with ONLY JSON: {"profile": "...", "loves": ["4–7 short tags in ${lang}"], "avoids": ["5–9 short tags in ${lang}"], "signals": [...]}`,
+Save it with the save_profile tool.`,
     }],
+    // Forced tool call: the API returns valid JSON even when the texts contain quotes
+    tools: [{
+      name: "save_profile",
+      description: "Save the rewritten taste profile.",
+      input_schema: {
+        type: "object",
+        properties: {
+          profile: { type: "string", description: `Three short paragraphs in ${lang}` },
+          loves: { type: "array", items: { type: "string" }, description: `4–7 short tags in ${lang}` },
+          avoids: { type: "array", items: { type: "string" }, description: `5–9 short tags in ${lang}` },
+          signals: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                type: { type: "string", enum: ["red", "green"] },
+                title: { type: "string" },
+                why: { type: "string" },
+                notes: { type: "array", items: { type: "string" } },
+                min: { type: "integer" },
+                accords: { type: "array", items: { type: "string" } },
+                names: { type: "array", items: { type: "string" }, description: "lowercase substrings of perfume names, e.g. eau fraiche" },
+                examples: { type: "array", items: { type: "string" } },
+              },
+              required: ["type", "title", "why", "notes", "min", "accords", "examples"],
+            },
+          },
+        },
+        required: ["profile", "loves", "avoids", "signals"],
+      },
+    }],
+    tool_choice: { type: "tool", name: "save_profile" },
   });
-  const f = parseJson(textOf(res.content));
+  const call = res.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
+  if (!call) throw new Error("AI did not return a profile");
+  const f = call.input as { profile: string; loves?: string[]; avoids?: string[]; signals?: unknown[] };
   const { data, error } = await sb.from("taste_profile").upsert({
     profile: String(f.profile), loves: (f.loves ?? []).map(String), avoids: (f.avoids ?? []).map(String),
     signals: Array.isArray(f.signals) ? f.signals : [],
