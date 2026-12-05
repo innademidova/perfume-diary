@@ -26,7 +26,7 @@ export type Filters = {
   sort: 'new' | 'rating' | 'price' | 'name' | 'tried'
 }
 export const emptyFilters: Filters = {
-  q: '', family: '', brand: '', status: '', note: '', minRating: 0, season: '', source: '', favorite: false, toRate: false, sort: 'new',
+  q: '', family: '', brand: '', status: '', note: '', minRating: 0, season: '', source: '', favorite: false, toRate: false, sort: 'rating',
 }
 
 export const isWish = (p: Perfume) => p.status === 'wishlist'
@@ -96,7 +96,8 @@ export function PerfumeList({ mode, perfumes: all, filters: f, setFilters }: {
       name: (a, b) => a.name.localeCompare(b.name, 'uk'),
       tried: (a, b) => (b.tried_on ?? '').localeCompare(a.tried_on ?? ''),
     }
-    return list.sort(by[f.sort])
+    // Ties (and To rate, where nothing has a rating yet) fall back to newest first
+    return list.sort((a, b) => by[f.sort](a, b) || by.new(a, b))
   }, [perfumes, f])
 
   const urls = usePhotoUrls(shown.map(p => p.photo_path))
@@ -203,9 +204,9 @@ export function PerfumeList({ mode, perfumes: all, filters: f, setFilters }: {
             )}
             <Field label="Sort by">
               <select value={f.sort} onChange={e => set({ sort: e.target.value as Filters['sort'] })}>
+                {!wish && <option value="rating">rating</option>}
                 <option value="new">newest first</option>
                 {!wish && <option value="tried">date tried</option>}
-                {!wish && <option value="rating">rating</option>}
                 {!wish && <option value="price">price per ml</option>}
                 <option value="name">name</option>
               </select>

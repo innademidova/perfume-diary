@@ -52,3 +52,4 @@
 31. Profile and signals rewritten in Russian (her AI language); new green signal for light Eau Fraîche versions; signals can match by perfume name.
 32. "Update now" for the taste profile failed with a JSON parse error (unescaped quotes in Russian texts); the profile action now uses a forced tool call, so the JSON is always valid.
 33. Forecast card: "Ask again" dropdown removed, buttons are shown right away.
+34. Perfumes list sorts by rating by default (ties: newest first); Want to try keeps newest first.

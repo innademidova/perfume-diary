@@ -101,7 +101,7 @@ function Diary({ email }: { email: string }) {
   const [terms, setTerms] = useState<Term[] | null>(null)
   const [links, setLinks] = useState<PerfumeLink[]>([])
   const [filters, setFilters] = useState<Filters>(emptyFilters)
-  const [wishFilters, setWishFilters] = useState<Filters>(emptyFilters)
+  const [wishFilters, setWishFilters] = useState<Filters>({ ...emptyFilters, sort: 'new' })
   const [termQuery, setTermQuery] = useState('')
   const [loadError, setLoadError] = useState('')
   const [predictions, setPredictions] = useState<Map<string, Prediction>>(new Map())
