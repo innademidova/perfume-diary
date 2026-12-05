@@ -167,10 +167,7 @@ export function ForecastCard({ perfume }: { perfume: Perfume }) {
         <div className="chips">{pr.risks.map(x => <span key={x} className="chip note-stat bad">{x}</span>)}</div>
       )}
       <p className="muted small">Made {pr.done_at ? formatDate(pr.done_at.slice(0, 10)) : ''} · it's a guess, not a verdict</p>
-      <details>
-        <summary className="small muted">Ask again</summary>
-        <TwoWays now={() => now()} later={request} busy={busy} nowLabel="Forecast now" alt={{ label: 'With reviews', run: () => now(true) }} />
-      </details>
+      <TwoWays now={() => now()} later={request} busy={busy} nowLabel="Forecast again" alt={{ label: 'With reviews', run: () => now(true) }} />
       {err && <p className="error">{err}</p>}
     </section>
   )
