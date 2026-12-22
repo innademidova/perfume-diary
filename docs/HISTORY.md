@@ -53,4 +53,4 @@
 32. "Update now" for the taste profile failed with a JSON parse error (unescaped quotes in Russian texts); the profile action now uses a forced tool call, so the JSON is always valid.
 33. Forecast card: "Ask again" dropdown removed, buttons are shown right away.
 34. Perfumes list sorts by rating by default (ties: newest first); Want to try keeps newest first.
-- 2026-12-22: list keeps its scroll position when coming back from a perfume (scroll saved per screen, restored on back; a fresh go() starts at the top).
+35. List keeps its scroll position when coming back from a perfume (scroll saved per screen, restored on back; a fresh go() starts at the top).
