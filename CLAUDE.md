@@ -12,8 +12,8 @@ More detail: `docs/HISTORY.md` (what was built and why, in order), `docs/INSIGHT
 ## Hard rules from the owner
 
 - **Everything in the repo is English, no Cyrillic at all:** app UI, code comments, prompts, scripts, docs,
-  README, schema comments, commit messages (her rule since 2026-11-26; earlier commits were Ukrainian, don't rewrite
-  history). Exceptions are her data only (reviews, glossary texts in the database), never files in the repo.
+  README, schema comments, commit messages (her rule since 2026-11-26; on 2026-12-22 the whole git history was rewritten to English and
+  the repo descriptions too, as she asked: never put Cyrillic in a commit message). Exceptions are her data only (reviews, glossary texts in the database), never files in the repo.
   Chat replies to the owner: in the language she writes in, plain and non-technical.
 - AI output language (forecasts, profile, note explanations, Discover picks) = `user_settings.ai_language`, set by her
   in the app (Settings: Ukrainian, English or Russian; her choice, the no-Russian rule is about repo files only).

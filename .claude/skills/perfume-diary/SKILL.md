@@ -5,12 +5,12 @@ description: The owner's personal Perfume Diary app (PWA + Supabase, ~/projects/
 
 # Perfume Diary
 
-1. Read `~/projects/perfume-diary/CLAUDE.md` first — it has the rules (UI English, never Russian in the project,
-   Ukrainian otherwise), architecture, data model, deploy steps and workflows. Background: `docs/HISTORY.md`,
+1. Read `~/projects/perfume-diary/CLAUDE.md` first — it has the rules (everything in the repo English, no Cyrillic at
+   all), architecture, data model, deploy steps and workflows. Background: `docs/HISTORY.md`,
    `docs/INSIGHTS.md`.
 2. Work inside `~/projects/perfume-diary`.
 3. "Process the queue" (her words in Russian/Ukrainian) → follow "Workflow: process the AI queue" in CLAUDE.md
    (`node scripts/ai-queue.mjs export …` → write forecasts/profile → `node scripts/ai-queue.mjs apply …`).
 4. Adding perfumes → follow "Adding perfumes for her" in CLAUDE.md (verify bottle photos visually).
-5. After any code change: build, `npm run deploy`, commit (Ukrainian message) and push; then append a line to
+5. After any code change: build, `npm run deploy`, commit (English message, no Cyrillic) and push; then append a line to
    `docs/HISTORY.md` and update CLAUDE.md if rules, features or open items changed.
