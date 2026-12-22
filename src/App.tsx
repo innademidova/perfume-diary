@@ -40,7 +40,11 @@ function parse(hash: string): Route {
 
 // How many steps we went inside the app, so "back" doesn't leave it
 let depth = 0
-export const go = (path: string) => { depth++; location.hash = path }
+// Scroll position per screen (hash), restored when coming back to it
+const scrollPos = new Map<string, number>()
+let currentHash = location.hash
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+export const go = (path: string) => { depth++; scrollPos.delete('#' + path.replace(/^#/, '')); location.hash = path }
 export const back = (fallback: string) => {
   if (depth > 0) { depth--; history.back() }
   else location.replace('#' + fallback)
@@ -108,7 +112,15 @@ function Diary({ email }: { email: string }) {
   const [profile, setProfile] = useState<TasteProfile | null>(null)
 
   useEffect(() => {
-    const on = () => { setRoute(parse(location.hash)); window.scrollTo(0, 0) }
+    const on = () => {
+      scrollPos.set(currentHash, window.scrollY)
+      currentHash = location.hash
+      setRoute(parse(location.hash))
+      const y = scrollPos.get(location.hash) ?? 0
+      window.scrollTo(0, 0)
+      // wait for the new screen to render, then jump back to where she was
+      if (y) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)))
+    }
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
